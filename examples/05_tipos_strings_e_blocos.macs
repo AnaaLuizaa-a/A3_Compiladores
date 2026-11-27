@@ -1,0 +1,21 @@
+// Cobre char, bool, string, igualdade textual, funções e sombreamento.
+func saudacao(nome: string, inicial: char, ativo: bool): string {
+    if (ativo && nome != "") {
+        return "Olá, " + nome + " (" + inicial + ")";
+    } else {
+        return "Usuário inativo";
+    }
+}
+var nome: string = "Ada";
+var letra: char = 'A';
+var ativo: bool = true;
+print(saudacao(nome, letra, ativo));
+{
+    var nome: string = "Grace";
+    print("Escopo interno: " + nome);
+}
+print("Escopo externo: " + nome);
+for (var i: int = 1; i <= 3; i = i + 1) {
+    print("Iteração " + i);
+}
+print("Flag ativa: " + ativo);

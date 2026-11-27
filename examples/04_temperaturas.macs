@@ -1,0 +1,12 @@
+// Tipos float/int, promoção int -> float, entrada e operações aritméticas.
+func fahrenheit(celsius: float): float {
+    return (celsius * 9.0 / 5.0) + 32.0;
+}
+func kelvin(celsius: float): float {
+    return celsius + 273.15;
+}
+print("Temperatura em Celsius:");
+var c: float;
+input(c);
+print("Fahrenheit = " + fahrenheit(c));
+print("Kelvin = " + kelvin(c));

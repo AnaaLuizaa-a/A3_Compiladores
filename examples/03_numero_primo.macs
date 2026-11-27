@@ -1,0 +1,21 @@
+// Laço while, resto de divisão, bool, expressões lógicas e condicionais.
+func ehPrimo(n: int): bool {
+    if (n < 2) {
+        return false;
+    }
+    var divisor: int = 2;
+    while (divisor * divisor <= n) {
+        if (n % divisor == 0) {
+            return false;
+        }
+        divisor = divisor + 1;
+    }
+    return true;
+}
+
+var n: int = 29;
+if (ehPrimo(n) && n > 0) {
+    print(n + " é primo");
+} else {
+    print(n + " não é primo");
+}

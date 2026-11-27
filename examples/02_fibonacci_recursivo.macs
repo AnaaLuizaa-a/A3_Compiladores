@@ -1,0 +1,10 @@
+/* Função recursiva: testa protótipos, if/else e retorno garantido.
+   Para estudar também a árvore de chamadas do programa. */
+func fibonacci(n: int): int {
+    if (n <= 1) {
+        return n;
+    } else {
+        return fibonacci(n - 1) + fibonacci(n - 2);
+    }
+}
+print("Fibonacci(10) = " + fibonacci(10));

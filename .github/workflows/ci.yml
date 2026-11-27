@@ -1,0 +1,31 @@
+name: macslang - compilacao e regressao
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build/linux -DCMAKE_BUILD_TYPE=Debug -DMACSLANG_DEFAULT_TARGET=linux-native
+      - name: Build
+        run: cmake --build build/linux -j 2
+      - name: Test
+        run: ctest --test-dir build/linux --output-on-failure
+
+  windows-x86-msvc:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+      - name: Configure Win32
+        run: cmake -S . -B build/windows-x86 -G "Visual Studio 17 2022" -A Win32 -DMACSLANG_DEFAULT_TARGET=windows-x86 -DMACSLANG_DEFAULT_TOOLCHAIN=msvc
+      - name: Build Win32
+        run: cmake --build build/windows-x86 --config Debug
+      - name: Test Win32
+        run: ctest --test-dir build/windows-x86 -C Debug --output-on-failure
