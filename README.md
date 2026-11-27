@@ -98,7 +98,6 @@ fatorial.exe
 
 O driver acrescenta `-m32`. Um GCC x64 sem runtime/libraries 32-bit não é suficiente. Não misture geradores CMake e toolchains no mesmo diretório `build`.
 
-Para instruções Windows detalhadas, veja [`docs/10_GUIA_WINDOWS_X86.md`](docs/10_GUIA_WINDOWS_X86.md).
 
 ## 4. Configuração por projeto ou por comando
 
@@ -161,7 +160,6 @@ MACSLang_Multiplataforma/
 ├── tests/                   suíte Python e oito códigos inválidos
 ├── scripts/build_macos.sh
 ├── scripts/build_windows_x86.bat
-├── docs/                    gramática + documentação acadêmica
 └── .github/workflows/       matrizes de compilação/regressão
 ```
 
@@ -177,22 +175,8 @@ MACSLang_Multiplataforma/
 
 A **mesma fonte** `.macs` deve compilar nas duas plataformas, sem diretivas condicionais ou alterações de sintaxe.
 
-## 7. Documentação acadêmica
 
-1. [`docs/01_VISAO_GERAL_E_ARQUITETURA.md`](docs/01_VISAO_GERAL_E_ARQUITETURA.md) — visão geral e etapas
-2. [`docs/GRAMATICA.md`](docs/GRAMATICA.md) — gramática completa em EBNF, precedência e léxico
-3. [`docs/REFERENCIA_LINGUAGEM.md`](docs/REFERENCIA_LINGUAGEM.md) — tipos e semântica da MACSLang
-4. [`docs/02_ANALISE_LEXICA.md`](docs/02_ANALISE_LEXICA.md) — tokens e varredura
-5. [`docs/03_ANALISE_SINTATICA.md`](docs/03_ANALISE_SINTATICA.md) — parser descendente recursivo e AST
-6. [`docs/04_ANALISE_SEMANTICA.md`](docs/04_ANALISE_SEMANTICA.md) — escopos e análise de tipos
-7. [`docs/05_GERACAO_CODIGO.md`](docs/05_GERACAO_CODIGO.md) — AST para C11 e backend
-8. [`docs/06_RUNTIME_E_LINKEDICAO.md`](docs/06_RUNTIME_E_LINKEDICAO.md) — runtime e linkedição
-9. [`docs/07_LABORATORIO_E_AVALIACAO.md`](docs/07_LABORATORIO_E_AVALIACAO.md) — roteiro e avaliação
-10. [`docs/08_TESTES_E_VALIDACAO.md`](docs/08_TESTES_E_VALIDACAO.md) — testes ponta a ponta
-11. [`docs/09_PORTABILIDADE_E_TARGETS.md`](docs/09_PORTABILIDADE_E_TARGETS.md) — host/target/ABI/PE/Mach-O/ELF, decisões de implementação
-12. [`docs/10_GUIA_WINDOWS_X86.md`](docs/10_GUIA_WINDOWS_X86.md) — instalação, comandos, depuração e troubleshooting Windows 32 bits
-
-## 8. Testes e aceite
+## 7. Testes e aceite
 
 ```bash
 ctest --test-dir build/macos --output-on-failure
@@ -204,10 +188,4 @@ No Visual Studio com gerador multiconfiguração, acrescente `-C Debug`. A suít
 
 **Validação executada nesta entrega:** build C++ e testes ponta a ponta aprovados em **Linux**. O projeto contém os caminhos de Windows/PE e macOS/Mach-O, mas a execução real dessas versões deve ser confirmada em host Windows e Apple Silicon. O workflow `.github/workflows/ci.yml` foi incluído como mecanismo de validação em CI, não como comprovação de que essa execução já ocorreu.
 
-## 9. Limites didáticos e próximos passos
 
-Não há backend assembler próprio, depurador MACSLang, otimização, arrays, objetos ou bibliotecas externas MACSLang. As verificações de tipos, escopo, parâmetros e retorno são efetuadas antes do C11. O tamanho de `int` é fixado em **64 bits**, inclusive quando a arquitetura-alvo é **Windows x86 de 32 bits**; `int` MACSLang vira `int64_t` no C11. O runtime de strings usa arena liberada no final do processo. Condições de overflow inteiro não são detectadas automaticamente.
-
-Se o objetivo do curso evoluir para geração **direta de código de máquina**, o próximo exercício é criar um backend LLVM IR ou um gerador de assembly por arquitetura, preservando lexer, parser e análise semântica.
-
-**Uso:** material didático com explicações originais, destinado a estudos e adaptações acadêmicas.
