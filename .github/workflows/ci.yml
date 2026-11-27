@@ -24,7 +24,7 @@ jobs:
         with:
           arch: x86
       - name: Configure Win32
-        run: cmake -S . -B build/windows-x86 -G "Visual Studio 17 2022" -A Win32 -DMACSLANG_DEFAULT_TARGET=windows-x86 -DMACSLANG_DEFAULT_TOOLCHAIN=msvc
+        run: cmake -S . -B build/windows-x86 -A Win32 -DMACSLANG_DEFAULT_TARGET=windows-x86 -DMACSLANG_DEFAULT_TOOLCHAIN=msvc
       - name: Build Win32
         run: cmake --build build/windows-x86 --config Debug
       - name: Test Win32
