@@ -1,6 +1,4 @@
-#include "macslang/ASTPrinter.hpp"
 #include "macslang/BackendDriver.hpp"
-#include "macslang/BinaryFormat.hpp"
 #include "macslang/CodeGenerator.hpp"
 #include "macslang/Diagnostic.hpp"
 #include "macslang/Lexer.hpp"
@@ -37,7 +35,7 @@ struct Options {
     std::string source, output, emitC, compiler = MACSLANG_DEFAULT_CC;
     macs::Target target = macs::parseTarget(MACSLANG_DEFAULT_TARGET);
     macs::Toolchain toolchain = macs::parseToolchain(MACSLANG_DEFAULT_TOOLCHAIN);
-    bool check = false, tokens = false, ast = false, keepC = false, showConfig = false;
+    bool check = false, tokens = false, keepC = false, showConfig = false;
 };
 void usage() {
     std::cout <<
@@ -45,7 +43,7 @@ void usage() {
         "Uso:\n"
         "  macsc arquivo.macs [-o nome] [--target ALVO] [--toolchain TIPO] [--cc CAMINHO]\n"
         "  macsc arquivo.macs --emit-c arquivo.c [-o nome]\n"
-        "  macsc arquivo.macs --tokens | --ast | --check\n"
+        "  macsc arquivo.macs --tokens | --check\n"
         "  macsc --print-config\n\n"
         "Alvos: auto | macos-arm64 | windows-x86 | windows-x64 | linux-native\n"
         "Ferramentas: auto | gnu (GCC/Clang estilo GCC) | msvc (cl.exe)\n"
@@ -68,7 +66,6 @@ Options parseArguments(int argc, char **argv) {
             else opts.toolchain = macs::parseToolchain(value);
         } else if (arg == "--check") opts.check = true;
         else if (arg == "--tokens") opts.tokens = true;
-        else if (arg == "--ast") opts.ast = true;
         else if (arg == "--keep-c") opts.keepC = true;
         else if (arg == "--print-config") opts.showConfig = true;
         else if (!arg.empty() && arg[0] == '-') throw std::runtime_error("opção desconhecida: " + arg);
@@ -143,7 +140,6 @@ int main(int argc, char **argv) {
         macs::Program program = parser.parse();
         macs::Semantic semantic;
         semantic.analyze(program);
-        if (options.ast) { macs::ASTPrinter::print(program, std::cout); return 0; }
         if (options.check) { std::cout << "OK: análises léxica, sintática e semântica concluídas.\n"; return 0; }
         macs::CodeGenerator generator;
         const std::string code = generator.generate(program);
@@ -167,7 +163,6 @@ int main(int argc, char **argv) {
             throw std::runtime_error("backend C falhou (código " + std::to_string(status) +
                                      ") para alvo " + macs::targetName(target) +
                                      "; confira compilador C, SDK e bibliotecas de 32/64 bits");
-        macs::verifyBinaryFormat(output, target);
         std::cout << "Executável compilado: " << output.u8string() << " [" << macs::targetName(target) << "]\n";
         if (options.keepC && options.emitC.empty()) std::cout << "C11 gerado: " << generated.u8string() << '\n';
         return 0;
